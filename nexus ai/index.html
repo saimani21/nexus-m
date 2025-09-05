@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Nexus Ai — Build AI Workflows Visually</title>
+	<meta name="description" content="Nexus Ai helps teams design, deploy, and scale AI workflows with a beautiful visual builder and powerful integrations.
+">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles/style.css">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2366f'/%3E%3Cstop offset='1' stop-color='%230ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%230a0b10'/%3E%3Cpath d='M32 72c0-22 18-40 40-40 6 0 12 1 17 4-6-8-16-13-27-13-19 0-35 16-35 35 0 14 8 26 20 32-10-6-15-16-15-28z' fill='url(%23g)' opacity='.9'/%3E%3Cpath d='M96 56c0 22-18 40-40 40-6 0-12-1-17-4 6 8 16 13 27 13 19 0 35-16 35-35 0-14-8-26-20-32 10 6 15 16 15 28z' fill='url(%23g)' opacity='.9'/%3E%3C/svg%3E">
+	<meta name="theme-color" content="#0a0b10">
+	<!-- Libraries -->
+	<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+	<script type="module" defer>
+		import { EffectComposer } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js';
+		import { RenderPass } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/RenderPass.js';
+		import { UnrealBloomPass } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+		window.__THREE_POST__ = { EffectComposer, RenderPass, UnrealBloomPass };
+	</script>
+	<script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+	<script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+	<script defer src="scripts/three-background.js"></script>
+	<script defer src="scripts/main.js"></script>
+</head>
+<body>
+	<div id="canvas-wrap" aria-hidden="true">
+		<canvas id="bg-canvas"></canvas>
+	</div>
+	<div class="bg-title" aria-hidden="true">NEXUS AI</div>
+	<!-- Performance controls -->
+	<button id="toggle-motion" class="perf-controls btn ghost" aria-pressed="false" title="Toggle reduced motion">Reduce motion</button>
+	<header class="site-header">
+		<nav class="nav">
+			<div class="brand">
+				<div class="brand-mark" aria-hidden="true"></div>
+				<span class="brand-name">Nexus Ai</span>
+			</div>
+			<button class="menu-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+				<span class="bar"></span>
+				<span class="bar"></span>
+				<span class="bar"></span>
+			</button>
+			<ul class="nav-links">
+				<li><a href="#features">Features</a></li>
+				<li><a href="#use-cases">Use cases</a></li>
+				<li><a href="#integrations">Integrations</a></li>
+				<li><a href="#pricing">Pricing</a></li>
+			</ul>
+			<div class="nav-cta">
+				<a class="btn ghost" href="#">Sign in</a>
+				<a class="btn primary" href="#cta">Get started</a>
+			</div>
+		</nav>
+		<div id="nav-drawer" class="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu">
+			<div class="drawer-content glass">
+				<a href="#features">Features</a>
+				<a href="#use-cases">Use cases</a>
+				<a href="#integrations">Integrations</a>
+				<a href="#pricing">Pricing</a>
+				<div class="drawer-cta">
+					<a class="btn ghost" href="#">Sign in</a>
+					<a class="btn primary" href="#cta">Get started</a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero section" id="hero">
+			<div class="hero-inner">
+				<div class="badge glass" data-parallax data-speed="0.4">New: Realtime agents + webhooks</div>
+				<h1 class="headline" data-parallax data-speed="0.2">Build AI workflows with a visual canvas</h1>
+				<p class="subhead" data-parallax data-speed="0.15">Design, orchestrate, and scale intelligent systems. Drag-and-drop tools, integrate your stack, and deploy to production in minutes with Nexus Ai.</p>
+				<div class="hero-cta" data-parallax data-speed="0.1">
+					<a class="btn primary lg" href="#cta">Start free</a>
+					<a class="btn ghost lg" href="#features">See how it works</a>
+				</div>
+				<div class="hero-media">
+					<div class="glass panel" data-parallax data-speed="0.05">
+						<div class="panel-grid">
+							<div class="node" data-type="input" style="--h: 1; --v: 1"><span class="node-icon">⮕</span>Input</div>
+							<div class="node" data-type="router" style="--h: 2; --v: 1"><span class="node-icon">⤳</span>Router</div>
+							<div class="node" data-type="llm" style="--h: 3; --v: 1"><span class="node-icon">✦</span>LLM</div>
+							<div class="node" data-type="tools" style="--h: 2; --v: 2"><span class="node-icon">🛠</span>Tools</div>
+							<div class="node" data-type="memory" style="--h: 3; --v: 2"><span class="node-icon">🧠</span>Memory</div>
+							<div class="node" data-type="output" style="--h: 4; --v: 2"><span class="node-icon">⤶</span>Output</div>
+							<svg class="wires" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
+								<path d="M80,80 C200,80 300,80 420,80"/>
+								<path d="M260,80 C340,140 380,160 460,200"/>
+								<path d="M420,80 C520,120 560,160 640,200"/>
+								<path d="M320,200 C420,200 520,200 640,200"/>
+								<path d="M560,200 C620,200 680,200 740,200"/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="logos section" aria-label="Trusted by" id="integrations">
+			<div class="container">
+				<div class="row">
+					<div class="logo">OpenAI</div>
+					<div class="logo">Anthropic</div>
+					<div class="logo">Azure</div>
+					<div class="logo">Slack</div>
+					<div class="logo">Stripe</div>
+					<div class="logo">Zapier</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="features section" id="features">
+			<div class="container">
+				<h2 class="section-title">What you can build</h2>
+				<div class="grid cards">
+					<div class="card glass">
+						<h3>Agents that reason</h3>
+						<p>Compose tools, retrieval, and memory to create adaptive AI agents that take action and deliver outcomes.</p>
+					</div>
+					<div class="card glass">
+						<h3>Workflows that scale</h3>
+						<p>Design branching logic, throttling, and retries. Deploy serverless or on your own infra with observability.</p>
+					</div>
+					<div class="card glass">
+						<h3>Chat and copilots</h3>
+						<p>Ship delightful product experiences with chat UIs, tool use, and streaming. Bring your own models.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="split section" id="use-cases">
+			<div class="container split-layout">
+				<div class="copy">
+					<h2 class="section-title">A canvas for your entire stack</h2>
+					<p>Connect data stores, vector DBs, tools, and third-party APIs. Nexus Ai brings your components together so you can move fast without losing control.</p>
+					<ul class="ticks">
+						<li>Visual builder with versioning</li>
+						<li>Observability and tracing</li>
+						<li>Environments and secrets</li>
+						<li>Role-based access</li>
+					</ul>
+					<div class="cta-inline">
+						<a class="btn primary" href="#cta">Try it free</a>
+						<a class="btn ghost" href="#pricing">View pricing</a>
+					</div>
+				</div>
+				<div class="visual glass">
+					<div class="orb" data-parallax data-speed="0.2"></div>
+					<div class="orb small" data-parallax data-speed="0.35"></div>
+					<div class="code-shot">
+						<pre><code>POST /v1/run
+Authorization: Bearer $TOKEN
+{
+  "flow": "agent-support",
+  "input": { "message": "Refund request" }
+}</code></pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="cta section" id="cta">
+			<div class="container">
+				<div class="cta-card glass">
+					<h2>Build your first workflow in minutes</h2>
+					<p>Start free. No credit card. Bring your own models when you’re ready.</p>
+					<form class="signup" action="#" onsubmit="return false;">
+						<input aria-label="Email" type="email" placeholder="you@company.com" required>
+						<button class="btn primary" type="submit">Create account</button>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer" id="pricing">
+		<div class="container footer-grid">
+			<div class="brand block">
+				<div class="brand-mark" aria-hidden="true"></div>
+				<div class="brand-name">Nexus Ai</div>
+				<p class="muted">Design, deploy, and scale AI workflows.</p>
+			</div>
+			<div class="block">
+				<h4>Product</h4>
+				<a href="#features">Features</a>
+				<a href="#use-cases">Use cases</a>
+				<a href="#integrations">Integrations</a>
+			</div>
+			<div class="block">
+				<h4>Company</h4>
+				<a href="#">About</a>
+				<a href="#">Blog</a>
+				<a href="#">Careers</a>
+			</div>
+			<div class="block">
+				<h4>Legal</h4>
+				<a href="#">Privacy</a>
+				<a href="#">Terms</a>
+			</div>
+		</div>
+		<div class="container tiny print">© <span id="year"></span> Nexus Ai. All rights reserved.</div>
+	</footer>
+</body>
+</html> 
